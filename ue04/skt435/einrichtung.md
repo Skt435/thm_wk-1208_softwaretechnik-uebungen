@@ -16,6 +16,8 @@
 | Modellzugang | OpenCode Free |
 | Modell | nemotron-3.5-lightning-free |
 
-Der Agent hat die Ordner und Dateien im Repository erklärt. Die Beschreibung passt zu dem Aufbau, den ich in VS Code sehe. Mir ist bisher nichts aufgefallen, was der Agent falsch beschrieben hat.
-…
+## Antwort des Agenten geprüft
 
+Der Agent hat den Aufbau des Repositorys erklärt und die Ordner und Dateien beschrieben. Die Beschreibung stimmt größtenteils mit dem Aufbau in VS Code überein.
+
+Ich habe auch überprüft, welche Dateien der Agent meinem Benutzernamen skt435 zugeordnet hat. Dabei ist mir aufgefallen, dass der Agent nicht alle meine Dateien gefunden hat. Zum Beispiel fehlt die Datei einrichtung.md aus Übung 4, obwohl sie in meinem Ordner vorhanden ist. Die Antwort des Agenten ist daher nicht vollständig korrekt.
