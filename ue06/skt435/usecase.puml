@@ -1,0 +1,55 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Hochschulangehörige" as Hochschulangehoerige
+actor "Studierende" as Studierende
+actor "Lehrende" as Lehrende
+actor "Sekretariat" as Sekretariat
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst
+
+Hochschulangehoerige <|-- Studierende
+Hochschulangehoerige <|-- Lehrende
+Hochschulangehoerige <|-- Sekretariat
+
+rectangle "Terminplaner" {
+  usecase "Mit Hochschulkonto\nanmelden" as UC_Anmelden
+  usecase "Anmeldung prüfen" as UC_Pruefen
+  usecase "Sprechstunde anlegen" as UC_Anlegen
+  usecase "Sprechstunde in\n15-Minuten-Zeitfenster teilen" as UC_Teilen
+  usecase "Zeitfenster buchen" as UC_Buchen
+  usecase "Auf Warteliste setzen" as UC_Warteliste
+  usecase "Buchung stornieren" as UC_Stornieren
+  usecase "Lehrperson benachrichtigen" as UC_LehrpersonBenachrichtigen
+  usecase "Bestätigung mit\niCal-Datei schicken" as UC_Bestaetigung
+  usecase "Sprechstunde absagen" as UC_Absagen
+  usecase "Personen mit Buchung\nbenachrichtigen" as UC_BuchendeBenachrichtigen
+  usecase "Buchung als\niCal-Datei herunterladen" as UC_ICal
+}
+
+Hochschulangehoerige -- UC_Anmelden
+Anmeldedienst -- UC_Pruefen
+
+Lehrende -- UC_Anlegen
+Lehrende -- UC_Absagen
+Lehrende -- UC_LehrpersonBenachrichtigen
+Sekretariat -- UC_Anlegen : für betreute Lehrende
+Studierende -- UC_Buchen
+Studierende -- UC_Warteliste
+Studierende -- UC_Stornieren
+Studierende -- UC_Bestaetigung
+Studierende -- UC_ICal
+
+UC_Anmelden ..> UC_Pruefen : <<include>>
+UC_Anlegen ..> UC_Anmelden : <<include>>
+UC_Anlegen ..> UC_Teilen : <<include>>
+UC_Buchen ..> UC_Anmelden : <<include>>
+UC_Buchen ..> UC_LehrpersonBenachrichtigen : <<include>>
+UC_Buchen ..> UC_Bestaetigung : <<include>>
+UC_Stornieren ..> UC_Anmelden : <<include>>
+UC_Stornieren ..> UC_LehrpersonBenachrichtigen : <<include>>
+UC_Absagen ..> UC_Anmelden : <<include>>
+UC_Absagen ..> UC_BuchendeBenachrichtigen : <<include>>
+UC_Warteliste ..> UC_Buchen : <<extend>>\n[Sprechstunde ausgebucht]
+
+@enduml
